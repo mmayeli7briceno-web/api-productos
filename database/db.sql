@@ -61,3 +61,27 @@ VALUES
 ('Distribuidora Comercial de Alimentos E.I.R.L.', 'Carlos Alberto Castro', '20609876543', 'Av. Industrial 405, Lima');
 
 SELECT * FROM proveedores;
+
+USE tiendaperu;
+
+CREATE TABLE IF NOT EXISTS tiendas
+(
+	id				INT UNSIGNED	NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	ciudad			VARCHAR(100)	NOT NULL,
+	direccion		VARCHAR(200)	NOT NULL,
+	telefono		CHAR(9)			NOT NULL,
+	responsable		VARCHAR(100)	NOT NULL,
+	apertura		TIME			NOT NULL,
+	cierre			TIME			NOT NULL,
+	create_at		DATETIME		NOT NULL DEFAULT NOW(),
+	update_at		DATETIME		NULL
+)ENGINE = INNODB;
+
+INSERT INTO tiendas
+(ciudad, direccion, telefono, responsable, apertura, cierre)
+VALUES
+('Chincha Alta', 'Av. Oscar R. Benavides 320', '956112233', 'Maria Elena Rojas', '09:00:00', '20:00:00'),
+('Ica', 'Av. San Martin 640', '945223344', 'Jorge Luis Mendoza', '09:30:00', '20:30:00'),
+('Lima', 'Av. Javier Prado Este 1420', '987334455', 'Ana Sofia Paredes', '08:30:00', '21:00:00');
+
+SELECT * FROM tiendas;

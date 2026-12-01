@@ -4,7 +4,7 @@ const validarCampos = ({ ciudad, direccion, telefono, responsable, apertura, cie
     const errores = []
     if (!ciudad || ciudad.trim() === '') errores.push('La ciudad es obligatoria')
     if (!direccion || direccion.trim() === '') errores.push('La direccion es obligatoria')
-    if (!telefono || telefono.trim().length !== 9) errores.push('El telefono debe tener 9 digitos')
+    if (!telefono || !/^\d{9}$/.test(telefono.trim())) errores.push('El telefono debe tener 9 digitos numericos')
     if (!responsable || responsable.trim() === '') errores.push('El responsable es obligatorio')
     if (!apertura || apertura.trim() === '') errores.push('La hora de apertura es obligatoria')
     if (!cierre || cierre.trim() === '') errores.push('La hora de cierre es obligatoria')
@@ -74,7 +74,14 @@ const crearTienda = async (req, res) => {
 
         const { ciudad, direccion, telefono, responsable, apertura, cierre } = req.body
         const consulta = 'INSERT INTO tiendas (ciudad, direccion, telefono, responsable, apertura, cierre) VALUES (?,?,?,?,?,?)'
-        const [registro] = await pool.execute(consulta, [ciudad, direccion, telefono, responsable, apertura, cierre])
+        const [registro] = await pool.execute(consulta, [
+            ciudad.trim(),
+            direccion.trim(),
+            telefono.trim(),
+            responsable.trim(),
+            apertura.trim(),
+            cierre.trim()
+        ])
 
         res.status(201).json({
             ok: true,
@@ -118,7 +125,15 @@ const actualizarTienda = async (req, res) => {
 
         const consulta = 'UPDATE tiendas SET ciudad=?, direccion=?, telefono=?, responsable=?, apertura=?, cierre=?, update_at=NOW() WHERE id=?'
         const { ciudad, direccion, telefono, responsable, apertura, cierre } = req.body
-        const [resultado] = await pool.execute(consulta, [ciudad, direccion, telefono, responsable, apertura, cierre, id])
+        const [resultado] = await pool.execute(consulta, [
+            ciudad.trim(),
+            direccion.trim(),
+            telefono.trim(),
+            responsable.trim(),
+            apertura.trim(),
+            cierre.trim(),
+            id
+        ])
 
         res.status(200).json({
             ok: true,
@@ -171,5 +186,3 @@ module.exports = {
     actualizarTienda,
     eliminarTienda
 }
-
-```
